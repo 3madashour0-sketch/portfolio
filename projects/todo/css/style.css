@@ -1,0 +1,214 @@
+/* =========================================
+   1. Design Tokens
+========================================= */
+:root {
+  --paper: #EEEAE2;
+  --ink: #1B263B;
+  --ink-soft: #5C6784;
+  --mustard: #E3B23C;
+  --card: #FFFDF8;
+  --danger: #C1443B;
+  --radius: 10px;
+}
+
+/* =========================================
+   2. Reset & Base
+========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--paper);
+  background-image:
+    linear-gradient(rgba(27,38,59,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27,38,59,0.035) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.wrap { width: 100%; max-width: 560px; }
+
+/* =========================================
+   3. Header
+========================================= */
+.app-head { margin-bottom: 34px; }
+.app-head h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+.app-head h1 span { color: var(--mustard); -webkit-text-stroke: 1px var(--ink); }
+.subtitle { color: var(--ink-soft); margin-top: 8px; font-size: 0.92rem; }
+
+/* =========================================
+   4. Add Task Box
+========================================= */
+.add-box { display: flex; gap: 8px; margin-bottom: 22px; }
+
+.add-box input[type="text"] {
+  flex: 1;
+  padding: 14px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--card);
+}
+.add-box input:focus { outline: 2px solid var(--mustard); outline-offset: 1px; }
+
+.add-box select {
+  padding: 0 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.add-box button {
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.add-box button:hover { transform: translateY(-2px); }
+
+/* =========================================
+   5. Filters
+========================================= */
+.filters { display: flex; gap: 8px; margin-bottom: 24px; }
+.filter-btn {
+  padding: 8px 16px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+.filter-btn.active { background: var(--ink); color: var(--paper); }
+
+/* =========================================
+   6. Task Cards
+========================================= */
+.stack { display: flex; flex-direction: column; gap: 10px; }
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+  animation: slide-in 0.25s ease;
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-card.high::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: var(--mustard);
+}
+
+.task-check {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+.task-card.done .task-check { background: var(--ink); color: var(--paper); }
+
+.task-text { flex: 1; font-size: 0.95rem; word-break: break-word; }
+.task-card.done .task-text { text-decoration: line-through; color: var(--ink-soft); }
+
+.task-del {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0.6;
+}
+.task-del:hover { opacity: 1; }
+
+.done-stamp {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%) rotate(8deg);
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.task-card.done .done-stamp { opacity: 0.85; }
+
+/* =========================================
+   7. Empty State
+========================================= */
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 40px 0;
+  font-size: 0.9rem;
+  display: none;
+}
+.empty-state.show { display: block; }
+
+/* =========================================
+   8. Footer
+========================================= */
+.app-foot {
+  margin-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.app-foot button {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: underline;
+}
+
+/* =========================================
+   9. Responsive
+========================================= */
+@media (max-width: 480px) {
+  .add-box { flex-wrap: wrap; }
+  .add-box select { flex: 1; }
+  .add-box button { flex: 1; padding: 12px 0; }
+}

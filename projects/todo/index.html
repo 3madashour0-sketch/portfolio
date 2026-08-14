@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Stack — Your Daily Tasks</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="wrap">
+
+    <!-- ===== Header ===== -->
+    <header class="app-head">
+      <h1>Daily <span>Stack</span></h1>
+      <p class="subtitle">A fresh stack of tasks every day. Write, sort, and clear what's done.</p>
+    </header>
+
+    <!-- ===== Add Task ===== -->
+    <section class="add-box">
+      <input type="text" id="taskInput" placeholder="Add a new task..." maxlength="80">
+      <select id="taskPriority">
+        <option value="normal">Normal</option>
+        <option value="high">High</option>
+      </select>
+      <button id="addBtn">Add</button>
+    </section>
+
+    <!-- ===== Filters ===== -->
+    <section class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="done">Done</button>
+    </section>
+
+    <!-- ===== Task List ===== -->
+    <section class="stack" id="taskStack">
+      <!-- Tasks are rendered here by JavaScript -->
+    </section>
+
+    <p class="empty-state" id="emptyState">No tasks yet — add your first one above ↑</p>
+
+    <!-- ===== Footer ===== -->
+    <footer class="app-foot">
+      <span id="counter">0 tasks remaining</span>
+      <button id="clearDone">Clear completed</button>
+    </footer>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
